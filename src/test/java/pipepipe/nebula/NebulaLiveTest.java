@@ -102,6 +102,26 @@ class NebulaLiveTest {
     }
 
     @Test
+    void exploreCategoryKiosks() throws Exception {
+        final MapPreferences prefs = new MapPreferences();
+        prefs.putStringSet(NebulaService.SETTING_EXPLORE_CATEGORIES,
+                new HashSet<>(java.util.Arrays.asList("film-and-tv", "engineering")));
+        final NebulaService withCategories = new NebulaService(101, prefs);
+        // ordered as on nebula.tv, after the built-in kiosks
+        assertEquals(java.util.Arrays.asList("Recently added", "Podcasts", "Engineering",
+                "Film & TV"), new java.util.ArrayList<>(
+                withCategories.getKioskList().getAvailableKiosks()));
+        final KioskExtractor<?> kiosk =
+                withCategories.getKioskList().getExtractorById("Film & TV", null);
+        kiosk.fetchPage();
+        assertEquals("https://nebula.tv/explore/film-and-tv", kiosk.getUrl());
+        final InfoItemsPage<?> page = kiosk.getInitialPage();
+        assertNoErrors(page);
+        assertFalse(page.getItems().isEmpty());
+        assertTrue(page.hasNextPage());
+    }
+
+    @Test
     void podcastKiosk() throws Exception {
         final KioskExtractor<?> kiosk = service.getKioskList()
                 .getExtractorById("Podcasts", null);

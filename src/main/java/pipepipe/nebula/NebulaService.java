@@ -56,6 +56,9 @@ public class NebulaService extends StreamingService {
     /** Setting: report opened videos to Nebula as watched to the end. */
     public static final String SETTING_MARK_WATCHED = "mark_watched";
 
+    /** Setting: slugs of the Explore categories shown as kiosks. */
+    public static final String SETTING_EXPLORE_CATEGORIES = "explore_categories";
+
     public boolean isMarkWatchedEnabled() {
         return preferences.getBoolean(SETTING_MARK_WATCHED);
     }
@@ -140,6 +143,14 @@ public class NebulaService extends StreamingService {
             if (api.isLoggedIn()) {
                 list.addKioskEntry(factory, handler, NebulaKioskLinkHandlerFactory.WATCH_LATER);
                 list.addKioskEntry(factory, handler, NebulaKioskLinkHandlerFactory.SAVED_EPISODES);
+            }
+            final java.util.Set<String> categories =
+                    preferences.getStringSet(SETTING_EXPLORE_CATEGORIES);
+            for (final java.util.Map.Entry<String, String> category
+                    : NebulaCategories.all().entrySet()) {
+                if (categories.contains(category.getKey())) {
+                    list.addKioskEntry(factory, handler, category.getValue());
+                }
             }
         } catch (final Exception e) {
             throw new ExtractionException("Could not create the Nebula kiosks", e);

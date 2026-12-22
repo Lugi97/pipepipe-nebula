@@ -7,6 +7,7 @@ import org.schabi.newpipe.extractor.search.filter.FilterItem;
 import java.util.List;
 
 import pipepipe.nebula.NebulaApi;
+import pipepipe.nebula.NebulaCategories;
 
 /** Maps the kiosk ids to the nebula.tv pages showing the same content. */
 public final class NebulaKioskLinkHandlerFactory extends ListLinkHandlerFactory {
@@ -14,7 +15,8 @@ public final class NebulaKioskLinkHandlerFactory extends ListLinkHandlerFactory 
     /*
      * The app takes a kiosk's title and icon from its id; plugins cannot set icons. "Recently
      * added" is known to the app (translated title, add icon). The other ids are shown as
-     * written, with '_' as a space, and get the app's default icon.
+     * written, with '_' as a space, and get the app's default icon. Explore categories use
+     * their title as id ("Engineering") and {@code https://nebula.tv/explore/<slug>} as url.
      */
     public static final String LATEST_VIDEOS = "Recently added";
     public static final String LATEST_PODCASTS = "Podcasts";
@@ -46,6 +48,12 @@ public final class NebulaKioskLinkHandlerFactory extends ListLinkHandlerFactory 
                     && "saved-episodes".equals(parsed.segments.get(1))) {
                 return SAVED_EPISODES;
             }
+            if (parsed.segments.size() == 2 && "explore".equals(parsed.segments.get(0))) {
+                final String title = NebulaCategories.titleOf(parsed.segments.get(1));
+                if (title != null) {
+                    return title;
+                }
+            }
         }
         throw new ParsingException("Not a Nebula kiosk url: " + url);
     }
@@ -64,6 +72,10 @@ public final class NebulaKioskLinkHandlerFactory extends ListLinkHandlerFactory 
             case SAVED_EPISODES:
                 return NebulaApi.BASE_URL + "/library/saved-episodes";
             default:
+                final String slug = NebulaCategories.slugOf(id);
+                if (slug != null) {
+                    return NebulaApi.BASE_URL + "/explore/" + slug;
+                }
                 throw new ParsingException("Unknown Nebula kiosk: " + id);
         }
     }

@@ -18,6 +18,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import pipepipe.nebula.NebulaApi;
+import pipepipe.nebula.NebulaCategories;
 import pipepipe.nebula.linkhandler.NebulaKioskLinkHandlerFactory;
 
 /** Newest videos and podcast episodes, the user's watch later list and saved episodes. */
@@ -66,6 +67,11 @@ public class NebulaKioskExtractor extends KioskExtractor<StreamInfoItem> {
                 return NebulaApi.CONTENT_API + "/user_podcast_playlists/saved-episodes/"
                         + "podcast_episodes/?ordering=-added_to_playlist";
             default:
+                final String slug = NebulaCategories.slugOf(getId());
+                if (slug != null) {
+                    return NebulaApi.CONTENT_API + "/video_episodes/?category=" + slug
+                            + "&ordering=-published_at";
+                }
                 throw new ExtractionException("Unknown Nebula kiosk: " + getId());
         }
     }

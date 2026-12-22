@@ -57,6 +57,7 @@ again.
 | Videos marked as free samples | ✔ | ✔ |
 | All other videos and class lessons | | ✔ |
 | *Watch later* and *Saved episodes* on the start page | | ✔ |
+| Optional: Explore categories (Engineering, Arts, ...) as start page lists | ✔ | ✔ |
 | Optional: opened videos are added to your Nebula watch history | | ✔ |
 
 - Every quality Nebula offers for a video can be picked in the player.
@@ -68,6 +69,11 @@ again.
 **Watch history:** enable *Add opened videos to my Nebula watch history* under
 **Settings → Plugins → Nebula → Settings**. PipePipe does not tell plugins how far you watched,
 so every video you open is marked as watched to the end on Nebula.
+
+**Explore categories:** pick categories under *Explore categories as start page lists* in
+**Settings → Plugins → Nebula → Settings** and restart PipePipe. Each category then shows its
+newest videos and can be added as a tab under **Settings → Content**. Categories are offered as
+lists of videos only; they cannot be added as playlists.
 
 **Downloads:** please respect Nebula's terms of service and do not download or share Nebula
 videos. PipePipe shows its download button for every service, and plugins cannot hide it.
