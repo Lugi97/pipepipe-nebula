@@ -198,8 +198,9 @@ public final class NebulaApi {
     /**
      * GET a JSON object.
      *
-     * @param auth send the Bearer token. Public listings are fetched without it: Nebula answers
-     *             a stale token with 403, but serves them fine without one.
+     * @param auth always send a Bearer token, an anonymous one without login. Otherwise the
+     *             token is sent only when logged in: Nebula leaves subscriber content (e.g.
+     *             premium podcast episodes) out of listings fetched without the user's token.
      */
     @Nonnull
     public JsonObject getJson(@Nonnull final String url, final boolean auth)
@@ -209,11 +210,14 @@ public final class NebulaApi {
         return parseObject(response.responseBody());
     }
 
-    /** GET with an optional Bearer token, retrying once with a fresh token on 401/403. */
+    /**
+     * GET, with a Bearer token if {@code auth} is set or the user is logged in. A 401/403 is
+     * retried once with a fresh token; a rejected login falls back to an anonymous token.
+     */
     @Nonnull
     public Response get(@Nonnull final String url, final boolean auth)
             throws IOException, ExtractionException {
-        if (!auth) {
+        if (!auth && !isLoggedIn()) {
             return downloader().get(url, baseHeaders());
         }
         Response response = downloader().get(url, authHeaders(getJwt(false)));
