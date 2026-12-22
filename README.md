@@ -31,8 +31,14 @@ Updates show up in the same screen once a new version is published here.
 Without an account you can browse and search, listen to podcasts and watch videos that Nebula
 marks as free samples. For everything else you need a Nebula subscription:
 
-1. Open **Settings → Plugins → Nebula** and tap **Log in to Nebula**.
-2. Log in on the Nebula page that opens. PipePipe closes it by itself when the login is done.
+1. Open **Settings → Account → Nebula** (the entry appears after installing the plugin and
+   restarting PipePipe).
+2. Tap **Log in to Nebula** and log in on the Nebula page that opens. PipePipe closes it by
+   itself when the login is done.
+
+If that does not work, use the Cookie override on the same screen: enter the value of the
+`nebula_auth.apiToken` cookie, which you find in a desktop browser logged in to nebula.tv
+(developer tools → Application → Cookies → `https://nebula.tv`).
 
 If a video asks you to log in although you are logged in, your login has probably expired. Log in
 again.
