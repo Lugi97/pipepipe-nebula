@@ -5,6 +5,13 @@ A [PipePipe](https://github.com/InfinityLoop1308/PipePipe) plugin that adds
 [Grayjay Nebula plugin](https://github.com/futo-org/grayjay-plugin-nebula) and uses the same
 APIs as the Nebula web app.
 
+> [!WARNING]
+> **This plugin is AI-generated.** The code, tests and this README were written by an AI
+> assistant (Claude by Anthropic). The repository owner has **not read or reviewed the code by
+> hand**. It was only checked with automated tests against the live Nebula API; playback with a
+> logged in subscriber account has not been tested yet. Use it at your own risk, and review the
+> source before installing if that matters to you.
+
 Plugins run inside PipePipe with the app's permissions. Only install builds you trust.
 
 ## Features
