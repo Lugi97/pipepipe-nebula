@@ -6,9 +6,9 @@ Browse, search and watch Nebula videos, podcasts, channels, series and classes i
 > [!WARNING]
 > **This plugin is AI-generated.** The code, tests and this README were written by an AI
 > assistant (Claude by Anthropic). I have **not read or reviewed the code by hand**. It was
-> only checked with automated tests against the live Nebula API; playback with a logged in
-> subscriber account has not been tested yet. Use it at your own risk, and review the source
-> before installing if that matters to you.
+> only checked with automated tests against the live Nebula API and by trying it out in
+> PipePipe. Use it at your own risk, and review the source before installing if that matters
+> to you.
 
 Plugins run inside PipePipe with the app's permissions. This project is not affiliated with Nebula.
 
@@ -33,8 +33,10 @@ marks as free samples. For everything else you need a Nebula subscription:
 
 1. Open **Settings → Account → Nebula** (the entry appears after installing the plugin and
    restarting PipePipe).
-2. Tap **Log in to Nebula** and log in on the Nebula page that opens. PipePipe closes it by
-   itself when the login is done.
+2. Tap **Log in to Nebula** and log in on the Nebula page that opens.
+3. The page usually stays open after logging in. That is expected: PipePipe only checks for the
+   login when a page loads, and Nebula logs in without reloading. Press **Back**, then tap
+   **Log in to Nebula** again. This time the page closes by itself and you are logged in.
 
 If that does not work, use the Cookie override on the same screen: enter the value of the
 `nebula_auth.apiToken` cookie, which you find in a desktop browser logged in to nebula.tv
