@@ -1,0 +1,5 @@
+*.ppp binary
+*.jar binary
+*.png binary
+repo/** -text
+gradlew text eol=lf
