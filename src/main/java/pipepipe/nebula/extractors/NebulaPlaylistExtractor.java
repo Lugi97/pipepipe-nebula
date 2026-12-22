@@ -189,12 +189,12 @@ public class NebulaPlaylistExtractor extends PlaylistExtractor {
     public InfoItemsPage<StreamInfoItem> getInitialPage() throws IOException, ExtractionException {
         final StreamInfoItemsCollector collector = new StreamInfoItemsCollector(getServiceId());
         if (kind == Kind.CLASS) {
-            NebulaItems.collectStreams(collector, arr(meta, "lessons"),
+            NebulaItems.collectStreams(api.isLoggedIn(), collector, arr(meta, "lessons"),
                     new NebulaStreamInfoItemExtractor.Uploader(str(meta, "creator"),
                             null, null, str(meta, "published_at")));
             return new InfoItemsPage<>(collector, null);
         }
-        NebulaItems.collectStreams(collector, firstPage, null);
+        NebulaItems.collectStreams(api.isLoggedIn(), collector, firstPage, null);
         return new InfoItemsPage<>(collector, NebulaItems.nextPage(firstPage));
     }
 
@@ -206,7 +206,7 @@ public class NebulaPlaylistExtractor extends PlaylistExtractor {
         }
         final JsonObject response = api.getJson(page.getUrl(), needsAuth());
         final StreamInfoItemsCollector collector = new StreamInfoItemsCollector(getServiceId());
-        NebulaItems.collectStreams(collector, response, null);
+        NebulaItems.collectStreams(api.isLoggedIn(), collector, response, null);
         return new InfoItemsPage<>(collector, NebulaItems.nextPage(response));
     }
 }

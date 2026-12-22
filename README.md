@@ -49,7 +49,7 @@ again.
 
 | | Without an account | With a subscription |
 |---|:---:|:---:|
-| *Recently added* videos and newest *Podcasts* on the start page | ✔ | ✔ |
+| *Recently added* videos and newest podcast episodes (*Recommended Podcasts*) | ✔ | ✔ |
 | Search for videos, podcasts, channels and playlists | ✔ | ✔ |
 | Channels and their playlists | ✔ | ✔ |
 | Series and classes | ✔ | ✔ |
@@ -62,6 +62,7 @@ again.
   downloaded.
 - English subtitles, when Nebula has them.
 - Related videos below a video.
+- Without a login, videos that need a subscription are marked **Paid** in lists.
 - Nebula links (`nebula.tv/videos/...`, `nebula.tv/<channel>`, ...) open in PipePipe.
 
 Not supported: comments and view counts (Nebula has neither), syncing watch progress to Nebula.

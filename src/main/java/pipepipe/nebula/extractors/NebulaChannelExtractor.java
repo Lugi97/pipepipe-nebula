@@ -147,7 +147,7 @@ public class NebulaChannelExtractor extends ChannelExtractor {
         }
         final JsonObject response = api.getJson(page.getUrl(), false);
         final StreamInfoItemsCollector collector = new StreamInfoItemsCollector(getServiceId());
-        NebulaItems.collectStreams(collector, response,
+        NebulaItems.collectStreams(api.isLoggedIn(), collector, response,
                 channel == null ? null : uploaderOf(channel));
         return new InfoItemsPage<>(collector, NebulaItems.nextPage(response));
     }

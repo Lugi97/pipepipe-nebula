@@ -64,7 +64,7 @@ public class NebulaChannelTabExtractor extends ChannelTabExtractor {
         if (isPlaylistsTab()) {
             final MultiInfoItemsCollector collector = new MultiInfoItemsCollector(getServiceId());
             final String slug = str(channel, "slug");
-            NebulaItems.collectAny(collector, arr(channel, "playlists"), str(channel, "title"),
+            NebulaItems.collectAny(api.isLoggedIn(), collector, arr(channel, "playlists"), str(channel, "title"),
                     slug == null ? null : NebulaApi.BASE_URL + "/" + slug);
             return new InfoItemsPage<>(collector, null);
         }
@@ -79,7 +79,7 @@ public class NebulaChannelTabExtractor extends ChannelTabExtractor {
         }
         final JsonObject response = api.getJson(page.getUrl(), false);
         final MultiInfoItemsCollector collector = new MultiInfoItemsCollector(getServiceId());
-        NebulaItems.collectAny(collector, arr(response, "results"), null, null);
+        NebulaItems.collectAny(api.isLoggedIn(), collector, arr(response, "results"), null, null);
         return new InfoItemsPage<>(collector, NebulaItems.nextPage(response));
     }
 }

@@ -25,7 +25,9 @@ final class NebulaItems {
         return next == null ? null : new Page(next);
     }
 
-    static void collectStreams(@Nonnull final StreamInfoItemsCollector collector,
+    /** @param loggedIn without a login, subscriber-only items are marked as paid */
+    static void collectStreams(final boolean loggedIn,
+                               @Nonnull final StreamInfoItemsCollector collector,
                                @Nullable final JsonArray items,
                                @Nullable final NebulaStreamInfoItemExtractor.Uploader fallback) {
         if (items == null) {
@@ -35,20 +37,23 @@ final class NebulaItems {
             if (o instanceof JsonObject) {
                 final String type = str((JsonObject) o, "type");
                 if (type == null || NebulaStreamInfoItemExtractor.isStream(type)) {
-                    collector.commit(new NebulaStreamInfoItemExtractor((JsonObject) o, fallback));
+                    collector.commit(new NebulaStreamInfoItemExtractor(
+                            (JsonObject) o, fallback, loggedIn));
                 }
             }
         }
     }
 
-    static void collectStreams(@Nonnull final StreamInfoItemsCollector collector,
+    static void collectStreams(final boolean loggedIn,
+                               @Nonnull final StreamInfoItemsCollector collector,
                                @Nonnull final JsonObject response,
                                @Nullable final NebulaStreamInfoItemExtractor.Uploader fallback) {
-        collectStreams(collector, arr(response, "results"), fallback);
+        collectStreams(loggedIn, collector, arr(response, "results"), fallback);
     }
 
     /** Collects streams, channels and playlists, telling them apart by their {@code type}. */
-    static void collectAny(@Nonnull final MultiInfoItemsCollector collector,
+    static void collectAny(final boolean loggedIn,
+                           @Nonnull final MultiInfoItemsCollector collector,
                            @Nullable final JsonArray items,
                            @Nullable final String fallbackUploaderName,
                            @Nullable final String fallbackUploaderUrl) {
@@ -62,7 +67,7 @@ final class NebulaItems {
             final JsonObject item = (JsonObject) o;
             final String type = str(item, "type");
             if (NebulaStreamInfoItemExtractor.isStream(type)) {
-                collector.commit(new NebulaStreamInfoItemExtractor(item));
+                collector.commit(new NebulaStreamInfoItemExtractor(item, null, loggedIn));
             } else if (NebulaChannelInfoItemExtractor.isChannel(type)) {
                 collector.commit(new NebulaChannelInfoItemExtractor(item));
             } else if (NebulaPlaylistInfoItemExtractor.isPlaylist(type)) {

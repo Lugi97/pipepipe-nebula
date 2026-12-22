@@ -80,7 +80,7 @@ public class NebulaKioskExtractor extends KioskExtractor<StreamInfoItem> {
         }
         final JsonObject response = api.getJson(page.getUrl(), needsAuth());
         final StreamInfoItemsCollector collector = new StreamInfoItemsCollector(getServiceId());
-        NebulaItems.collectStreams(collector, response, null);
+        NebulaItems.collectStreams(api.isLoggedIn(), collector, response, null);
         return new InfoItemsPage<>(collector, NebulaItems.nextPage(response));
     }
 }

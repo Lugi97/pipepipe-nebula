@@ -116,7 +116,7 @@ public class NebulaSearchExtractor extends SearchExtractor {
         final List<String> next = new ArrayList<>();
         for (final String url : urls) {
             final JsonObject response = api.getJson(url, false);
-            NebulaItems.collectAny(collector, arr(response, "results"), null, null);
+            NebulaItems.collectAny(api.isLoggedIn(), collector, arr(response, "results"), null, null);
             final String nextUrl = str(response, "next");
             if (nextUrl != null) {
                 next.add(nextUrl);

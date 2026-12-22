@@ -25,6 +25,19 @@
     "publicKey":"33FxmTzP4qXMNbiTSd8dBBKr+8pH0EZ9uUV33zWiwNA=",
     "versionName":"1.0.1",
     "versionCode":2
+  },{
+    "apiVersion":"1.3",
+    "package":"nebula-3.ppp",
+    "sha256":"0e19d01bd9f6f91556adcce0f920c6122d2fab7ada5703453d1fc055da0879c4",
+    "signature":"VB/JTfioj+reauweP6vBGuvhAKbsajyz41aXzxxKr9Iu4dIMD2eZpYrDi5VAMDuowrwg91cDlj7OETD5EggfAw==",
+    "nsfw":false,
+    "pluginId":"io.github.lugi97.nebula",
+    "author":"Lugi97",
+    "name":"Nebula",
+    "description":"Nebula (nebula.tv): browse and search videos, podcasts, channels, series and classes. Free sample videos play without an account; log in with a Nebula subscription for everything else.",
+    "publicKey":"33FxmTzP4qXMNbiTSd8dBBKr+8pH0EZ9uUV33zWiwNA=",
+    "versionName":"1.0.2",
+    "versionCode":3
   }],
   "name":"Nebula PipePipe Plugin",
   "formatVersion":1

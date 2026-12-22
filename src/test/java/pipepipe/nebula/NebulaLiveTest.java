@@ -87,12 +87,24 @@ class NebulaLiveTest {
         assertNotNull(first.getUploadDate());
         assertTrue(page.hasNextPage());
         assertFalse(kiosk.getPage(page.getNextPage()).getItems().isEmpty());
+
+        // Without a login, subscriber videos are marked paid and free samples are not
+        if (!service.hasTokens()) {
+            int paid = 0;
+            for (final Object o : page.getItems()) {
+                if (((StreamInfoItem) o).requiresMembership()) {
+                    paid++;
+                }
+            }
+            System.out.println("Paid: " + paid + " of " + page.getItems().size());
+            assertTrue(paid > 0 && paid < page.getItems().size());
+        }
     }
 
     @Test
     void podcastKiosk() throws Exception {
         final KioskExtractor<?> kiosk = service.getKioskList()
-                .getExtractorById("Podcasts", null);
+                .getExtractorById("Recommended Podcasts", null);
         kiosk.fetchPage();
         final InfoItemsPage<?> page = kiosk.getInitialPage();
         assertNoErrors(page);

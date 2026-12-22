@@ -5,6 +5,7 @@ import static pipepipe.nebula.NebulaJson.imageSrc;
 import static pipepipe.nebula.NebulaJson.num;
 import static pipepipe.nebula.NebulaJson.str;
 
+import com.grack.nanojson.JsonArray;
 import com.grack.nanojson.JsonObject;
 
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
@@ -24,6 +25,7 @@ public class NebulaStreamInfoItemExtractor implements StreamInfoItemExtractor {
     private final JsonObject item;
     @Nullable
     private final Uploader fallbackUploader;
+    private final boolean loggedIn;
 
     /** Uploader shown for items that do not name one themselves (class lessons, playlists). */
     public static final class Uploader {
@@ -45,14 +47,17 @@ public class NebulaStreamInfoItemExtractor implements StreamInfoItemExtractor {
         }
     }
 
-    public NebulaStreamInfoItemExtractor(@Nonnull final JsonObject item) {
-        this(item, null);
-    }
-
+    /**
+     * @param loggedIn whether the user is logged in. Without a login, items that need a
+     *                 subscription are reported as {@link #requiresMembership()}, which the app
+     *                 shows as a "Paid" badge instead of the duration.
+     */
     public NebulaStreamInfoItemExtractor(@Nonnull final JsonObject item,
-                                         @Nullable final Uploader fallbackUploader) {
+                                         @Nullable final Uploader fallbackUploader,
+                                         final boolean loggedIn) {
         this.item = item;
         this.fallbackUploader = fallbackUploader;
+        this.loggedIn = loggedIn;
     }
 
     public static boolean isStream(@Nullable final String type) {
@@ -144,6 +149,26 @@ public class NebulaStreamInfoItemExtractor implements StreamInfoItemExtractor {
     @Override
     public DateWrapper getUploadDate() {
         return NebulaJson.parseDate(getTextualUploadDate());
+    }
+
+    /**
+     * Logged in users are assumed to have a subscription. Without a login only free samples,
+     * non-premium podcast episodes and entitled lessons play.
+     */
+    @Override
+    public boolean requiresMembership() {
+        if (loggedIn) {
+            return false;
+        }
+        final String type = str(item, "type");
+        if ("podcast_episode".equals(type)) {
+            return NebulaJson.bool(item, "premium", false);
+        }
+        if ("lesson".equals(type)) {
+            return !NebulaJson.bool(item, "entitled", true);
+        }
+        final JsonArray attributes = NebulaJson.arr(item, "attributes");
+        return attributes == null || !attributes.contains("free_sample_eligible");
     }
 
     @Nullable

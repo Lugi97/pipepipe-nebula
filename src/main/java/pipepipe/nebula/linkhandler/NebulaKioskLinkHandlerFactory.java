@@ -11,9 +11,13 @@ import pipepipe.nebula.NebulaApi;
 /** Maps the kiosk ids to the nebula.tv pages showing the same content. */
 public final class NebulaKioskLinkHandlerFactory extends ListLinkHandlerFactory {
 
-    /** Known to the client, so it gets a translated title. */
+    /*
+     * The app picks a kiosk's title and icon from its id, plugins cannot set icons. These ids
+     * are ones the app knows: "Recently added" gets a translated title and the add icon,
+     * "Recommended Podcasts" the microphone icon. Unknown ids get a flame icon.
+     */
     public static final String LATEST_VIDEOS = "Recently added";
-    public static final String LATEST_PODCASTS = "Podcasts";
+    public static final String LATEST_PODCASTS = "Recommended Podcasts";
     public static final String WATCH_LATER = "Watch_later";
 
     private static final NebulaKioskLinkHandlerFactory INSTANCE =

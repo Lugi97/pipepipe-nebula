@@ -262,7 +262,7 @@ public class NebulaStreamExtractor extends StreamExtractor {
         final JsonObject response = api.getJson(NebulaApi.CONTENT_API + "/video_episodes/"
                 + contentId + "/more/?context_view=featured&page_size=20", false);
         final StreamInfoItemsCollector collector = new StreamInfoItemsCollector(getServiceId());
-        NebulaItems.collectStreams(collector, response, null);
+        NebulaItems.collectStreams(api.isLoggedIn(), collector, response, null);
         return collector;
     }
 
