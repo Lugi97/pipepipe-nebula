@@ -65,10 +65,14 @@ public class NebulaService extends StreamingService {
         return NebulaApi.BASE_URL;
     }
 
-    /** The CDN urls in the manifest carry a token valid for about a day. */
+    /**
+     * The CDN urls in the manifest carry a token valid for about a day. With the watch history
+     * setting on, cached infos are reused only briefly: a video served from the cache is not
+     * fetched again, so it would not be reported to Nebula.
+     */
     @Override
     public long getInfoCacheExpirationMillis() {
-        return 2L * 60L * 60L * 1000L;
+        return isMarkWatchedEnabled() ? 60L * 1000L : 2L * 60L * 60L * 1000L;
     }
 
     /*//////////////////////////////////////////////////////////////////////////

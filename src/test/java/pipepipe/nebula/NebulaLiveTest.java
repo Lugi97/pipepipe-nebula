@@ -104,7 +104,7 @@ class NebulaLiveTest {
     @Test
     void podcastKiosk() throws Exception {
         final KioskExtractor<?> kiosk = service.getKioskList()
-                .getExtractorById("Recommended Podcasts", null);
+                .getExtractorById("Podcasts", null);
         kiosk.fetchPage();
         final InfoItemsPage<?> page = kiosk.getInitialPage();
         assertNoErrors(page);

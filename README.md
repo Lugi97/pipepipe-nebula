@@ -49,7 +49,7 @@ again.
 
 | | Without an account | With a subscription |
 |---|:---:|:---:|
-| *Recently added* videos and newest podcast episodes (*Recommended Podcasts*) | ✔ | ✔ |
+| *Recently added* videos and newest *Podcasts* on the start page | ✔ | ✔ |
 | Search for videos, podcasts, channels and playlists | ✔ | ✔ |
 | Channels and their playlists | ✔ | ✔ |
 | Series and classes | ✔ | ✔ |
@@ -59,21 +59,18 @@ again.
 | *Watch later* and *Saved episodes* on the start page | | ✔ |
 | Optional: opened videos are added to your Nebula watch history | | ✔ |
 
-- All available qualities (up to 1080p) can be picked in the player, and videos can be
-  downloaded.
+- Every quality Nebula offers for a video can be picked in the player.
 - English subtitles, when Nebula has them.
 - Related videos below a video.
 - Without a login, videos that need a subscription are marked **Paid** in lists.
 - Nebula links (`nebula.tv/videos/...`, `nebula.tv/<channel>`, ...) open in PipePipe.
 
-PipePipe picks the title and icon of start page lists by name and plugins cannot choose icons,
-so some lists carry the name of the icon they use: *Recommended Podcasts* (newest podcast
-episodes, microphone), *Featured* (your Watch later, star) and *Recommended Lives* (your saved
-podcast episodes, TV).
-
 **Watch history:** enable *Add opened videos to my Nebula watch history* under
 **Settings → Plugins → Nebula → Settings**. PipePipe does not tell plugins how far you watched,
 so every video you open is marked as watched to the end on Nebula.
+
+**Downloads:** please respect Nebula's terms of service and do not download or share Nebula
+videos. PipePipe shows its download button for every service, and plugins cannot hide it.
 
 Not supported: comments and view counts (Nebula has neither), real watch progress, adding to or
 removing from Watch later (do that on the Nebula website or app; PipePipe shows the changes).

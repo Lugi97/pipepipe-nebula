@@ -1,8 +1,8 @@
 {
   "pluginId": "io.github.lugi97.nebula",
   "name": "Nebula",
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "apiVersion": "1.3",
   "author": "Lugi97",
   "entryClass": "pipepipe.nebula.NebulaPlugin",

@@ -12,16 +12,14 @@ import pipepipe.nebula.NebulaApi;
 public final class NebulaKioskLinkHandlerFactory extends ListLinkHandlerFactory {
 
     /*
-     * The app picks a kiosk's title and icon from its id, plugins cannot set icons. These ids
-     * are ones the app knows: "Recently added" gets a translated title and the add icon,
-     * "Recommended Podcasts" the microphone icon, "Featured" the star icon (and the translated
-     * title "Featured", there is no id with a star and a "Watch later" title), "Recommended
-     * Lives" the TV icon. Unknown ids get a flame icon.
+     * The app takes a kiosk's title and icon from its id; plugins cannot set icons. "Recently
+     * added" is known to the app (translated title, add icon). The other ids are shown as
+     * written, with '_' as a space, and get the app's default icon.
      */
     public static final String LATEST_VIDEOS = "Recently added";
-    public static final String LATEST_PODCASTS = "Recommended Podcasts";
-    public static final String WATCH_LATER = "Featured";
-    public static final String SAVED_EPISODES = "Recommended Lives";
+    public static final String LATEST_PODCASTS = "Podcasts";
+    public static final String WATCH_LATER = "Watch_later";
+    public static final String SAVED_EPISODES = "Saved_episodes";
 
     private static final NebulaKioskLinkHandlerFactory INSTANCE =
             new NebulaKioskLinkHandlerFactory();
