@@ -1,113 +1,81 @@
 # Nebula for PipePipe
 
-A [PipePipe](https://github.com/InfinityLoop1308/PipePipe) plugin that adds
-[Nebula](https://nebula.tv). It is modelled on the
-[Grayjay Nebula plugin](https://github.com/futo-org/grayjay-plugin-nebula) and uses the same
-APIs as the Nebula web app.
+A plugin that adds [Nebula](https://nebula.tv) to [PipePipe](https://github.com/InfinityLoop1308/PipePipe).
+Browse, search and watch Nebula videos, podcasts, channels, series and classes in PipePipe.
 
 > [!WARNING]
 > **This plugin is AI-generated.** The code, tests and this README were written by an AI
-> assistant (Claude by Anthropic). The repository owner has **not read or reviewed the code by
-> hand**. It was only checked with automated tests against the live Nebula API; playback with a
-> logged in subscriber account has not been tested yet. Use it at your own risk, and review the
-> source before installing if that matters to you.
+> assistant (Claude by Anthropic). I have **not read or reviewed the code by hand**. It was
+> only checked with automated tests against the live Nebula API; playback with a logged in
+> subscriber account has not been tested yet. Use it at your own risk, and review the source
+> before installing if that matters to you.
 
-Plugins run inside PipePipe with the app's permissions. Only install builds you trust.
+Plugins run inside PipePipe with the app's permissions. This project is not affiliated with Nebula.
+
+## Installation
+
+1. In PipePipe open **Settings → Plugins** and enable plugins.
+2. Tap **Add repository** and enter:
+
+   ```
+   https://raw.githubusercontent.com/Lugi97/pipepipe-nebula/main/repo/index.json
+   ```
+
+3. Choose **Nebula** in the **Available** list and tap **Install**.
+4. Restart PipePipe. Nebula now shows up in the service list.
+
+Updates show up in the same screen once a new version is published here.
+
+## Logging in
+
+Without an account you can browse and search, listen to podcasts and watch videos that Nebula
+marks as free samples. For everything else you need a Nebula subscription:
+
+1. Open **Settings → Plugins → Nebula** and tap **Log in to Nebula**.
+2. Log in on the Nebula page that opens. PipePipe closes it by itself when the login is done.
+
+If a video asks you to log in although you are logged in, your login has probably expired. Log in
+again.
 
 ## Features
 
-| | Without an account | Logged in with a subscription |
-|---|---|---|
-| Kiosks: *Recently added* videos, newest *Podcasts* | ✔ | ✔ |
-| Search: all, videos, podcasts, channels, playlists (series and classes) | ✔ | ✔ |
-| Video and podcast channels, a channel's playlists tab | ✔ | ✔ |
-| Series / channel playlists and classes | ✔ | ✔ |
-| Podcast episodes (MP3) | ✔ | ✔ |
+| | Without an account | With a subscription |
+|---|:---:|:---:|
+| *Recently added* videos and newest *Podcasts* on the start page | ✔ | ✔ |
+| Search for videos, podcasts, channels and playlists | ✔ | ✔ |
+| Channels and their playlists | ✔ | ✔ |
+| Series and classes | ✔ | ✔ |
+| Podcast episodes | ✔ | ✔ |
 | Videos marked as free samples | ✔ | ✔ |
 | All other videos and class lessons | | ✔ |
-| *Watch later* kiosk, `nebula.tv/library/watch-later` and `/saved-episodes` | | ✔ |
+| *Watch later* on the start page | | ✔ |
 
-Videos play over HLS. Every resolution becomes a separate quality and the audio track is merged
-by the player, so quality selection and downloads work as for other services. English subtitles
-are included when Nebula has them, as are related videos.
+- All available qualities (up to 1080p) can be picked in the player, and videos can be
+  downloaded.
+- English subtitles, when Nebula has them.
+- Related videos below a video.
+- Nebula links (`nebula.tv/videos/...`, `nebula.tv/<channel>`, ...) open in PipePipe.
 
-Not supported: comments (Nebula has none), view counts (not exposed by Nebula), reporting
-watch progress back to Nebula.
+Not supported: comments and view counts (Nebula has neither), syncing watch progress to Nebula.
 
-### Links
+## Releases
 
-| Url | Opens as |
-|---|---|
-| `https://nebula.tv/videos/<slug>` | video |
-| `https://nebula.tv/<channel>/<episode>` | podcast or channel episode, class lesson |
-| `https://nebula.tv/<channel>` | channel |
-| `https://content.api.nebula.app/video_playlists/<id>/video_episodes/` | series / channel playlist |
-| `https://nebula.tv/<class>/1?tab=lessons` | class |
-| `https://nebula.tv/library/watch-later`, `.../saved-episodes` | your library (login) |
+Every version is also attached to [Releases](https://github.com/Lugi97/pipepipe-nebula/releases)
+as a `.ppp` file, with a list of changes. PipePipe installs plugins from a repository only, so use
+the installation steps above; the files there are for reference and archiving.
 
-The playlist and class formats are the ones the Grayjay plugin uses.
+## Problems
 
-## Login
+Report bugs in [Issues](https://github.com/Lugi97/pipepipe-nebula/issues). Mention the plugin
+version, what you did, and the error text PipePipe shows.
 
-In PipePipe open the plugin's account settings and choose **Log in to Nebula**. The web view
-opens `nebula.tv/login`; once the `nebula_auth.apiToken` cookie is set, PipePipe stores the
-cookies. The plugin exchanges that API key for a short lived token at
-`users.api.nebula.app/api/v1/authorization/`, as the web app does. Without a login the same
-endpoint gives an anonymous token, which is enough for free samples.
+## Building from source
 
-Instead of the web login you can enter the value of the `nebula_auth.apiToken` cookie as a
-Cookie override.
+Needs JDK 25 and the Android SDK with `build-tools;37.0.0`. Run `./gradlew :tools:index`; the
+package ends up in `build/repo/`. Live tests: `./gradlew test -Plive`.
 
-## Building
+## Credits and license
 
-Requirements (see the [plugin template](https://github.com/InfinityLoop1308/PipePipePluginTemplate)):
-
-- JDK 25 (Gradle downloads it automatically)
-- Android SDK with `build-tools;37.0.0` and `platforms;android-36`. Set `sdk.dir` in
-  `local.properties` or `ANDROID_HOME`.
-
-`local.properties` may also set `buildToolsVersion` and `androidPlatform` (for example
-`android-37.0`) when the SDK has other versions installed. The build tools must be 37 or newer:
-older `d8` releases cannot read Java 25 class files. On Windows the build uses `d8.bat`.
-
-```
-./gradlew :tools:genKey      # once, creates signing.key (keep it secret, never commit it)
-./gradlew :tools:index       # build/repo/nebula-<versionCode>.ppp and build/repo/index.json
-```
-
-Use the same key for every release: PipePipe pins the public key on first install.
-
-### Tests
-
-The tests talk to the live Nebula API and are skipped by default:
-
-```
-./gradlew test -Plive
-./gradlew test -Plive -PnebulaCookie="nebula_auth.apiToken=<value>"   # also as a subscriber
-```
-
-Nebula rate limits clients that send many requests in a short time (HTTP 429). Wait a minute
-between runs.
-
-## Publishing
-
-The `repo/` folder of this repository is a PipePipe plugin repository. Add its raw url
-(`https://raw.githubusercontent.com/<user>/<repo>/main/repo/index.json`) in PipePipe under
-**Settings → Plugins → Add repository**. For a new release, raise `versionCode` in
-`plugin.json`, run `./gradlew :tools:index` and copy `build/repo/*` into `repo/`.
-
-To be listed in the community repository:
-
-1. Upload `build/repo/nebula-<versionCode>.ppp` to a stable https url, e.g. a GitHub release.
-2. Copy the plugin's entry from `build/repo/index.json`, set `package` to that url.
-3. Open a pull request to
-   [awesome-pipepipe-plugins](https://github.com/InfinityLoop1308/awesome-pipepipe-plugins)
-   that adds the entry and a row in its table, linking this source code.
-
-Before the first release, set `pluginId`, `author` and optionally `issueUrl` in
-`src/main/resources/plugin.json`. The `pluginId` must never change afterwards.
-
-## License
-
-GPL-3.0, same as PipePipe. See `LICENSE`. Nebula is a trademark of its owners; this project is
-not affiliated with Nebula.
+Based on the [PipePipe plugin template](https://github.com/InfinityLoop1308/PipePipePluginTemplate)
+and modelled on the [Grayjay Nebula plugin](https://github.com/futo-org/grayjay-plugin-nebula).
+Licensed under GPL-3.0, see [LICENSE](LICENSE).
