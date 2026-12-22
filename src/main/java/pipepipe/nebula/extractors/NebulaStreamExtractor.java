@@ -45,6 +45,7 @@ import javax.annotation.Nullable;
 
 import pipepipe.nebula.NebulaApi;
 import pipepipe.nebula.NebulaJson;
+import pipepipe.nebula.NebulaService;
 
 /**
  * Video episodes and class lessons are served as HLS with a separate audio rendition: every
@@ -88,12 +89,37 @@ public class NebulaStreamExtractor extends StreamExtractor {
             if (str(content, "episode_url") == null) {
                 throw restricted();
             }
+        } else {
+            if (isLesson() && !bool(content, "entitled", true)) {
+                throw restricted();
+            }
+            loadManifest();
+        }
+        reportWatched();
+    }
+
+    /**
+     * Optional: PipePipe does not tell plugins what is played, so with the setting enabled a
+     * video counts as watched on Nebula once it is opened. Failures never block playback.
+     */
+    private void reportWatched() {
+        if (!(getService() instanceof NebulaService)
+                || !((NebulaService) getService()).isMarkWatchedEnabled()
+                || !api.isLoggedIn()) {
             return;
         }
-        if (isLesson() && !bool(content, "entitled", true)) {
-            throw restricted();
+        final String contentId = str(content, "id");
+        final long duration = num(content, "duration", 0);
+        if (contentId == null || duration <= 0) {
+            return;
         }
-        loadManifest();
+        final String kind = isPodcast() ? "podcast_episodes"
+                : isLesson() ? "lessons" : "video_episodes";
+        try {
+            api.setProgress(kind, contentId, duration);
+        } catch (final Exception ignored) {
+            // watch history is best effort
+        }
     }
 
     private void loadManifest() throws IOException, ExtractionException {

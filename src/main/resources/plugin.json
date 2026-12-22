@@ -1,8 +1,8 @@
 {
   "pluginId": "io.github.lugi97.nebula",
   "name": "Nebula",
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "apiVersion": "1.3",
   "author": "Lugi97",
   "entryClass": "pipepipe.nebula.NebulaPlugin",
@@ -13,11 +13,20 @@
     "light": "#3C6FD8",
     "dark": "#2A4E9A"
   },
+  "settings": [
+    {
+      "key": "mark_watched",
+      "type": "boolean",
+      "title": "Add opened videos to my Nebula watch history",
+      "summary": "Videos and episodes you open in PipePipe are marked as watched to the end on Nebula, so they show up in your watch history on other devices. PipePipe does not tell plugins how far you watched. Needs a login.",
+      "default": false
+    }
+  ],
   "login": {
     "url": "https://nebula.tv/login",
     "cookie": "nebula_auth.apiToken",
     "key": "login_cookies",
     "title": "Log in to Nebula",
-    "summary": "Log in with your Nebula account to play subscriber videos and see your Watch later list."
+    "summary": "Log in with your Nebula account to play subscriber videos and see your library. If the page stays open after logging in, press Back and tap here again."
   }
 }

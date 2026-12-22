@@ -7,6 +7,7 @@ import com.grack.nanojson.JsonParserException;
 import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.downloader.Downloader;
+import org.schabi.newpipe.extractor.downloader.Request;
 import org.schabi.newpipe.extractor.downloader.Response;
 import org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
@@ -225,6 +226,35 @@ public final class NebulaApi {
             response = downloader().get(url, authHeaders(getJwt(true)));
         }
         return response;
+    }
+
+    /**
+     * Stores the watch progress of a video episode, podcast episode or lesson, as the web
+     * player does.
+     *
+     * @param kind    {@code video_episodes}, {@code podcast_episodes} or {@code lessons}
+     * @param seconds the position; the duration marks the content as watched
+     */
+    public void setProgress(@Nonnull final String kind, @Nonnull final String contentId,
+                            final long seconds) throws IOException, ExtractionException {
+        final String url = CONTENT_API + "/" + kind + "/" + contentId + "/progress/";
+        final byte[] body = ("{\"value\":" + seconds + "}").getBytes("UTF-8");
+        Response response = patch(url, body, getJwt(false));
+        if (response.responseCode() == 401 || response.responseCode() == 403) {
+            response = patch(url, body, getJwt(true));
+        }
+        checkResponse(response);
+    }
+
+    private Response patch(final String url, final byte[] body, final String token)
+            throws IOException, ExtractionException {
+        final Map<String, List<String>> headers = authHeaders(token);
+        headers.put("Content-Type", single("application/json"));
+        return downloader().execute(Request.newBuilder()
+                .post(url, body)
+                .httpMethod("PATCH")
+                .headers(headers)
+                .build());
     }
 
     /** GET without any Nebula API headers, for HLS playlists. Follows redirects. */

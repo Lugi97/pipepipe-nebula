@@ -53,6 +53,13 @@ public class NebulaService extends StreamingService {
         this.api = new NebulaApi(this);
     }
 
+    /** Setting: report opened videos to Nebula as watched to the end. */
+    public static final String SETTING_MARK_WATCHED = "mark_watched";
+
+    public boolean isMarkWatchedEnabled() {
+        return preferences.getBoolean(SETTING_MARK_WATCHED);
+    }
+
     @Override
     public String getBaseUrl() {
         return NebulaApi.BASE_URL;
@@ -128,6 +135,7 @@ public class NebulaService extends StreamingService {
             list.addKioskEntry(factory, handler, NebulaKioskLinkHandlerFactory.LATEST_PODCASTS);
             if (api.isLoggedIn()) {
                 list.addKioskEntry(factory, handler, NebulaKioskLinkHandlerFactory.WATCH_LATER);
+                list.addKioskEntry(factory, handler, NebulaKioskLinkHandlerFactory.SAVED_EPISODES);
             }
         } catch (final Exception e) {
             throw new ExtractionException("Could not create the Nebula kiosks", e);

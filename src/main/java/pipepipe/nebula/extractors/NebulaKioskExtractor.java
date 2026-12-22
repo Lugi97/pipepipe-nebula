@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 import pipepipe.nebula.NebulaApi;
 import pipepipe.nebula.linkhandler.NebulaKioskLinkHandlerFactory;
 
-/** Newest videos, newest podcast episodes and the user's watch later list. */
+/** Newest videos and podcast episodes, the user's watch later list and saved episodes. */
 public class NebulaKioskExtractor extends KioskExtractor<StreamInfoItem> {
 
     private final NebulaApi api;
@@ -34,7 +34,8 @@ public class NebulaKioskExtractor extends KioskExtractor<StreamInfoItem> {
     }
 
     private boolean needsAuth() {
-        return NebulaKioskLinkHandlerFactory.WATCH_LATER.equals(getId());
+        return NebulaKioskLinkHandlerFactory.WATCH_LATER.equals(getId())
+                || NebulaKioskLinkHandlerFactory.SAVED_EPISODES.equals(getId());
     }
 
     @Override
@@ -61,6 +62,9 @@ public class NebulaKioskExtractor extends KioskExtractor<StreamInfoItem> {
             case NebulaKioskLinkHandlerFactory.WATCH_LATER:
                 return NebulaApi.CONTENT_API
                         + "/user_playlists/watch-later/video_episodes/?ordering=-added_to_playlist";
+            case NebulaKioskLinkHandlerFactory.SAVED_EPISODES:
+                return NebulaApi.CONTENT_API + "/user_podcast_playlists/saved-episodes/"
+                        + "podcast_episodes/?ordering=-added_to_playlist";
             default:
                 throw new ExtractionException("Unknown Nebula kiosk: " + getId());
         }
